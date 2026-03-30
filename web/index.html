@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test file</title>
+</head>
+<body>
+    <select id="calc">
+        <option value="">kies een berekening</option>
+        <option value="./calculator/delen.html">Delen</option>
+        <option value="./calculator/keer.html">Keer</option>
+        <option value="./calculator/min.html">Min</option>
+        <option value="./calculator/plus.html">Plus</option>
+    </select>
+
+    <br>
+    <button onclick="var v=document.getElementById('calc').value; if(v) window.location.href=v;">Go</button>
+
+    <br>
+    <br>
+
+    <select id="acc">
+        <option value="">kies een account methode</option>
+        <option value="./accounts/login.html">login</option>
+        <option value="./accounts/register.html">register</option>
+    </select>
+    
+    <br>
+    <button onclick="var v=document.getElementById('acc').value; if(v) window.location.href=v;">Go</button>
+</body>
+<script src="./js/index.js"></script>
+</html>

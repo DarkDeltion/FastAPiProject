@@ -1,0 +1,5 @@
+{
+  "test": {
+    "password": "$argon2id$v=19$m=65536,t=3,p=4$Fz6esrOOm7dWONMBuqv2gw$ZXdCg7izo9b6jY8MQ99EcXiKgm4feaDQ8xehA2Ck+H8"
+  }
+}

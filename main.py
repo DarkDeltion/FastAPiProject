@@ -1,47 +1,16 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from endpoints import test_routes, calculator_routes, account_routes
 
 app = FastAPI()
 
-@app.get("/test/")
-async def root():
-    return {"hello": "world"}
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*", "null"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 
-@app.get('/test/users/{user_id}')
-async def get_user(user_id: int):
-    return {'user_id': user_id}
-
-@app.get('/test/items/')
-async def get_items(limit: int = 10, skip: int = 0):
-    return {'limit': limit, 'skip': skip}
-
-@app.get('/test/example')
-async def example():
-    return {
-        'name': 'Alice',
-        'scores': [95, 87, 92],
-        'address': {'city': 'Amsterdam'}
-    }
-
-# Calculator 
-
-@app.get('/calculator/plus')
-async def add(a: float, b: float):
-    return {'result': a + b}
-
-@app.get('/calculator/min')
-async def add(a: float, b: float):
-    return {'result': a - b}
-
-@app.get('/calculator/delen')
-async def delen(a: float, b: float):
-    if b == 0:
-        return {'error': 'cannot devide by zero'}
-    return {'result': a / b}
-
-@app.get('/calculator/keer')
-async def delen(a: float, b: float):
-    return {'result': a * b}
-
-@app.get('/test/fout')
-async def fout():
-    return {"hello": "test"}
+app.include_router(test_routes.router)
+app.include_router(calculator_routes.router)
+app.include_router(account_routes.router)
